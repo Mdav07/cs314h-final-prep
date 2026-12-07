@@ -116,24 +116,26 @@ Every node on the path gets its child reassigned. Only the bottom one actually c
 
 The same values in a different order give a different tree.
 
+**Insert 1, 2, 3, 4, 5 → height 4 (a linked list)**
+
 ```mermaid
-graph LR
+graph TD
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph BAD["Insert 1, 2, 3, 4, 5 → height 4 (a linked list)"]
-        direction TB
-        A1(("1")) -->|R| A2(("2"))
-        A2 -->|R| A3(("3"))
-        A3 -->|R| A4(("4"))
-        A4 -->|R| A5(("5"))
-    end
-    subgraph GOOD["Insert 3, 1, 4, 2, 5 → height 2"]
-        direction TB
-        B3(("3")) --> B1(("1"))
-        B3 --> B4(("4"))
-        B1 -->|R| B2(("2"))
-        B4 -->|R| B5(("5"))
-    end
-    BAD ~~~ GOOD
+    A1(("1")) -->|R| A2(("2"))
+    A2 -->|R| A3(("3"))
+    A3 -->|R| A4(("4"))
+    A4 -->|R| A5(("5"))
+```
+
+**Insert 3, 1, 4, 2, 5 → height 2**
+
+```mermaid
+graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    B3(("3")) --> B1(("1"))
+    B3 --> B4(("4"))
+    B1 -->|R| B2(("2"))
+    B4 -->|R| B5(("5"))
 ```
 
 - **Random order**: height is O(log N) with high probability, so everything is O(log N).
@@ -153,23 +155,26 @@ First search for the node, using the same `x = change(x)` pattern so the parent 
 
 ### Case 3: one child → return that child (the parent skips over this node)
 
+**remove(40): 40 has one child**
+
 ```mermaid
-graph LR
+graph TD
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph BEFORE["remove(40): 40 has one child"]
-        direction TB
-        X30(("30")) --> X20(("20"))
-        X30 --> X40(("40"))
-        X40 -->|R| X45(("45"))
-    end
-    subgraph AFTER["after: 30 points straight at 45"]
-        direction TB
-        Y30(("30")) --> Y20(("20"))
-        Y30 --> Y45(("45"))
-    end
     classDef bad fill:#ffadad,stroke:#c00,color:#000
+    X30(("30")) --> X20(("20"))
+    X30 --> X40(("40"))
+    X40 -->|R| X45(("45"))
     class X40 bad
-    BEFORE ~~~ AFTER
+```
+
+**after: 30 points straight at 45**
+
+```mermaid
+graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    classDef bad fill:#ffadad,stroke:#c00,color:#000
+    Y30(("30")) --> Y20(("20"))
+    Y30 --> Y45(("45"))
 ```
 
 ```java
@@ -188,35 +193,40 @@ Neither child can simply move up. Replace the value with the **largest value in 
 
 `remove(50)`:
 
+**1. Find the max of 50's left subtree: 45**
+
 ```mermaid
-graph LR
+graph TD
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph BEFORE["1. Find the max of 50's left subtree: 45"]
-        direction TB
-        A50(("50")) --> A30(("30"))
-        A50 --> A70(("70"))
-        A30 --> A20(("20"))
-        A30 --> A40(("40"))
-        A70 --> A60(("60"))
-        A70 --> A80(("80"))
-        A40 --> A35(("35"))
-        A40 --> A45(("45"))
-    end
-    subgraph AFTER["2. Copy 45 into the root, then remove the old 45 (a leaf)"]
-        direction TB
-        B45(("45")) --> B30(("30"))
-        B45 --> B70(("70"))
-        B30 --> B20(("20"))
-        B30 --> B40(("40"))
-        B70 --> B60(("60"))
-        B70 --> B80(("80"))
-        B40 -->|L| B35(("35"))
-    end
     classDef bad fill:#ffadad,stroke:#c00,color:#000
     classDef hot fill:#ffd166,stroke:#b8860b,color:#000
+    A50(("50")) --> A30(("30"))
+    A50 --> A70(("70"))
+    A30 --> A20(("20"))
+    A30 --> A40(("40"))
+    A70 --> A60(("60"))
+    A70 --> A80(("80"))
+    A40 --> A35(("35"))
+    A40 --> A45(("45"))
     class A50 bad
-    class A45,B45 hot
-    BEFORE ~~~ AFTER
+    class A45 hot
+```
+
+**2. Copy 45 into the root, then remove the old 45 (a leaf)**
+
+```mermaid
+graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    classDef bad fill:#ffadad,stroke:#c00,color:#000
+    classDef hot fill:#ffd166,stroke:#b8860b,color:#000
+    B45(("45")) --> B30(("30"))
+    B45 --> B70(("70"))
+    B30 --> B20(("20"))
+    B30 --> B40(("40"))
+    B70 --> B60(("60"))
+    B70 --> B80(("80"))
+    B40 -->|L| B35(("35"))
+    class B45 hot
 ```
 
 ```java

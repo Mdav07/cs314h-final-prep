@@ -9,26 +9,30 @@
 
 A graph is **vertices** (things) connected by **edges** (relationships): cities and roads, web pages and links, people and friendships. A tree is a graph with no cycles where every node has one parent. Graphs drop both rules.
 
+**Undirected: edges go both ways**
+
 ```mermaid
 graph LR
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph U["Undirected: edges go both ways"]
-        A1((A)) --- B1((B))
-        A1 --- C1((C))
-        B1 --- C1
-        C1 --- D1((D))
-    end
-    subgraph DW["Directed + weighted: one-way edges with costs"]
-        A2((A)) -->|4| B2((B))
-        A2 -->|1| C2((C))
-        C2 -->|2| B2
-        B2 -->|1| D2((D))
-        C2 -->|5| D2
-    end
-    U ~~~ DW
+    A1((A)) --- B1((B))
+    A1 --- C1((C))
+    B1 --- C1
+    C1 --- D1((D))
 ```
 
-The left graph is the picture from the practice exam. The right one is the Dijkstra example later in this lesson.
+**Directed + weighted: one-way edges with costs**
+
+```mermaid
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    A2((A)) -->|4| B2((B))
+    A2 -->|1| C2((C))
+    C2 -->|2| B2
+    B2 -->|1| D2((D))
+    C2 -->|5| D2
+```
+
+The first graph is the picture from the practice exam. The second is the Dijkstra example later in this lesson.
 
 ---
 
@@ -184,21 +188,25 @@ The three practice exam graph questions (n-hop neighbors, shortest cycle, longes
 
 "I reached a vertex I've already visited" does **not** mean there's a cycle:
 
+**No cycle (a diamond)**
+
 ```mermaid
 graph LR
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph NO["No cycle (a diamond)"]
-        A1((A)) --> B1((B))
-        A1 --> C1((C))
-        B1 --> D1((D))
-        C1 --> D1
-    end
-    subgraph YES["Cycle"]
-        A2((A)) --> B2((B))
-        B2 --> C2((C))
-        C2 --> A2
-    end
-    NO ~~~ YES
+    A1((A)) --> B1((B))
+    A1 --> C1((C))
+    B1 --> D1((D))
+    C1 --> D1
+```
+
+**Cycle**
+
+```mermaid
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    A2((A)) --> B2((B))
+    B2 --> C2((C))
+    C2 --> A2
 ```
 
 Use **three** states: 0 = not visited, 1 = **on the current path**, 2 = finished. A cycle exists only if you find an edge back to a state-1 vertex.

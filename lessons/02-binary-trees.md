@@ -48,32 +48,38 @@ graph TD
 
 ### Three shapes you must be able to draw
 
+**Full: every node has 0 or 2 children**
+
 ```mermaid
-graph LR
+graph TD
     classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
-    subgraph FULL["Full: every node has 0 or 2 children"]
-        direction TB
-        F1(("1")) --> F2(("2"))
-        F1 --> F3(("3"))
-        F3 --> F4(("4"))
-        F3 --> F5(("5"))
-    end
-    subgraph COMPLETE["Complete: levels full, last level filled from the LEFT"]
-        direction TB
-        C1(("1")) --> C2(("2"))
-        C1 --> C3(("3"))
-        C2 --> C4(("4"))
-    end
-    subgraph PERFECT["Perfect: full AND complete"]
-        direction TB
-        P1(("1")) --> P2(("2"))
-        P1 --> P3(("3"))
-        P2 --> P4(("4"))
-        P2 --> P5(("5"))
-        P3 --> P6(("6"))
-        P3 --> P7(("7"))
-    end
-    FULL ~~~ COMPLETE ~~~ PERFECT
+    F1(("1")) --> F2(("2"))
+    F1 --> F3(("3"))
+    F3 --> F4(("4"))
+    F3 --> F5(("5"))
+```
+
+**Complete: levels full, last level filled from the LEFT**
+
+```mermaid
+graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    C1(("1")) --> C2(("2"))
+    C1 --> C3(("3"))
+    C2 --> C4(("4"))
+```
+
+**Perfect: full AND complete**
+
+```mermaid
+graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
+    P1(("1")) --> P2(("2"))
+    P1 --> P3(("3"))
+    P2 --> P4(("4"))
+    P2 --> P5(("5"))
+    P3 --> P6(("6"))
+    P3 --> P7(("7"))
 ```
 
 - The full tree above is **not complete**: 2 has no children but 3 does, so the bottom level isn't filled from the left.
