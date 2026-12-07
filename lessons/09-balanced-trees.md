@@ -1,7 +1,7 @@
 # Lesson 9: Balanced Trees (AVL and Red-Black)
 
 > **Exercise:** `src/AVLTree.java` · **Run:** `./test.sh AVLTree` · **Time:** ~1 h
-> **Previous:** [← Lesson 8: Huffman](08-huffman.md) · **Next:** [Lesson 10: Review →](10-review.md)
+> **Previous:** [← Lesson 8: Huffman](08-huffman.md) · **Next:** [Lesson 10: Tree drills →](10-tree-drills.md)
 
 ---
 
@@ -289,4 +289,4 @@ Yes. The rules only forbid red-red. Black under black is fine, as long as every 
 
 ---
 
-**Next:** [Lesson 10: Review →](10-review.md)
+**Next:** [Lesson 10: Tree drills →](10-tree-drills.md)

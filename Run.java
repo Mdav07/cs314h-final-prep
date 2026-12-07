@@ -30,7 +30,8 @@ public class Run {
     static final String JUNIT = "lib/junit-platform-console-standalone-1.14.4.jar";
     static final String[] TOPICS = {
         "IntList", "IntTree", "BST", "MinHeap", "HeapApplications", "ChainingHashSet",
-        "ProbingHashSet", "Backtracking", "Graph", "Huffman", "AVLTree"
+        "ProbingHashSet", "Backtracking", "Graph", "Huffman", "AVLTree", "TreeDrills",
+        "ArrayQueue", "ListStack"
     };
     static final boolean WINDOWS = System.getProperty("os.name").toLowerCase().startsWith("windows");
 

@@ -1,6 +1,6 @@
-# Lesson 10: Review and Exam-Day Cheat Sheet
+# Lesson 12: Review and Exam-Day Cheat Sheet
 
-> **Time:** ~1 h (plus the practice PDFs) · **Previous:** [← Lesson 9: Balanced trees](09-balanced-trees.md) · **Back to:** [README](../README.md)
+> **Time:** ~1 h (plus the practice PDFs) · **Previous:** [← Lesson 11: Midterm topics](11-midterm-topics.md) · **Back to:** [README](../README.md)
 
 Read this the night before and the morning of the exam.
 
@@ -88,6 +88,10 @@ N = number of elements, h = tree height.
 
 **Graphs:** `clearAll()` first · mark when **enqueued** in BFS · unmark in path problems, never in traversals · "already visited" ≠ cycle · Dijkstra: skip vertices already done.
 
+**Tree drills:** structure changes need `x = change(x)` · trim drops whole subtrees · balance and heap checks in **one** pass · iterators use a stack, not a copy.
+
+**OOP:** the compiler picks the signature from static types; the object's class picks the version · casts never change the object · `equals(Object)`, not `equals(MyClass)` · `new E[n]` doesn't compile.
+
 **Huffman:** characters only in leaves · back to the root after each character · `StringBuilder` · pseudo-EOF.
 
 ---
@@ -133,10 +137,12 @@ How to do them:
 - [ ] Write the backtracking template from memory
 - [ ] Write heap percolate up and down from memory
 - [ ] Say the four BST remove cases and the four AVL cases out loud
+- [ ] Do two of the [tree paper drills](10-tree-drills.md#paper-drills-no-code-just-draw-click-to-check) without looking
+- [ ] Say the two-step "which method runs" rule from [Lesson 11](11-midterm-topics.md#which-method-runs-two-steps)
 
-## Not covered here
+## Older material
 
-The course also covered encapsulation, inheritance, polymorphism and generics, with their own practice PDFs (*InheritanceAndPolymorphismPractice*, *InheritanceAndPolymorphismClassQuestions*). The final is probably cumulative, so do those too.
+The final is cumulative. Encapsulation, inheritance, polymorphism and generics have their own practice PDFs (*InheritanceAndPolymorphismPractice*, *InheritanceAndPolymorphismClassQuestions*). [Lesson 11](11-midterm-topics.md) has the short version: skim it, do those PDFs only if you have time left.
 
 ---
 

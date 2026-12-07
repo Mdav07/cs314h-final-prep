@@ -1,6 +1,6 @@
 # Lesson 0: Algorithm Analysis (Big-O)
 
-> **Time:** ~30 min · **No exercise file:** the practice problems are at the bottom of this page
+> **Time:** ~45 min · **No exercise file:** the practice problems are at the bottom of this page
 > **Next:** [Lesson 1: Linked lists →](01-linked-lists.md)
 
 Every other lesson ends with a cost table, and the exam has a runtime question, so start here.
@@ -155,6 +155,95 @@ V = 4,000          4        5.65      8     11.31
 
 ---
 
+## Exact T(N) and other midterm-style questions
+
+These came up on the midterm and will again: runtime questions on the final use the same rules.
+
+### Counting exact T(N) (lecture's rules)
+
+| Piece of code | Counts |
+|---|---|
+| a statement, assignment or `return` | 1 |
+| a loop's initialization (`int i = 0`) | 1 |
+| a loop's test (`i < n`) | number of passes **+ 1** (the last test fails) |
+| a loop's update (`i++`) | number of passes |
+| an `if` test | **every time it's reached**, even when it's false |
+| the body of an `if` | only the times the test is true |
+
+```java
+int t = 0;                          // 1
+for (int i = 0; i < n; i++) {       // 1 + (n + 1) + n
+    if (i % 3 == 0) {               // n       ← tested on EVERY pass
+        t += i;                     // n / 3   ← runs only when the test passes
+    }
+}
+return t;                           // 1
+```
+
+T(N) = 1 + 1 + (N + 1) + N + N + N/3 + 1 = **10N/3 + 4** (N a multiple of 3). The usual mistake is counting the `if` test N/3 times instead of N.
+
+### When the inner loop depends on the outer one: add, don't multiply
+
+```java
+for (int size = n; size >= 1; size /= 2) {   // about log N passes...
+    for (int j = 0; j < size; j++) {         // ...but the inner loop shrinks: n, n/2, n/4, ...
+        count++;
+    }
+}
+```
+
+n + n/2 + n/4 + ... + 1 < 2n, so this is **O(N)**, not O(N log N). The same goes for `for (i = 1; i <= n; i *= 2)` with an inner `for (j < i)`: 1 + 2 + 4 + ... + n < 2n, **O(N)**. Only when the inner loop always runs to n is it O(N log N).
+
+### "How many pairs (c, N₀) make it true?" Only two possible answers
+
+T(N) = 4N² + 2N + 9:
+
+| Claim | Pairs | Why |
+|---|---|---|
+| O(N) | **0** | 4N² outgrows c·N for every c |
+| O(N²) | **infinitely many** | c = 5, N₀ = 5 works, and then any bigger c or N₀ works too |
+| O(N³) | **infinitely many** | |
+
+It's never 1: as soon as one pair works, every larger pair does.
+
+### String `+=` copies the whole string
+
+`s += "x"` builds a new String and copies all of `s`: O(length of s).
+
+| Snippet (`n` is a parameter) | Big-O | Why |
+|---|---|---|
+| `for (i < n) { String line = "#" + i; }` | O(N) | N concatenations of short strings |
+| `for (i < n) { s += "x"; }` | **O(N²)** | copies 1 + 2 + ... + N characters |
+| `for (i < n) for (j < n) { s += "x"; }` | **O(N⁴)** | N² appends; the string grows to N² |
+
+When asked to write a snippet with a given Big-O: **make `n` a parameter** (a hard-coded 3-element array makes N a constant, so everything is O(1)), and say where the cost comes from.
+
+### ArrayList costs in best/worst-case questions
+
+| Operation | Cost |
+|---|---|
+| `get(i)`, `set(i, x)` | O(1) |
+| `add(x)` at the end | O(1) amortized |
+| `add(i, x)`, `remove(i)` | **O(N − i)**: everything after `i` shifts |
+
+```java
+for (int i = list.size() - 1; i >= 0; i--) {   // remove every value over 100, back to front
+    if (list.get(i) > 100) {
+        list.remove(i);
+    }
+}
+```
+
+- **Best O(N):** nothing over 100, or all of them at the end (removing the last element shifts nothing).
+- **Worst O(N²):** the big values fill the first half, small ones the second: N/2 removes, each shifting N/2 elements.
+
+### Two "explain why" answers to know
+
+- **`a[i]` is O(1)** because the address is computed, not searched for: start address + i × (size of one element). One multiply and one add, whatever `i` is.
+- **`new int[N]` is O(N)**: Java fills every slot with a default value (0, false or null).
+
+---
+
 ## Practice (click to reveal)
 
 <details><summary>1. O(N²) takes 3 s for N = 10,000. How long for 30,000?</summary>
@@ -190,6 +279,26 @@ At E = 4,000, V = 32,000 takes 64 s (doubling down the column). Doubling V once 
 <details><summary>7. What's the Big-O of <code>while (n &gt; 1) { n = n / 3; }</code>?</summary>
 
 **O(log N)**. The base of the log doesn't matter in Big-O: log₃ N = log₂ N / log₂ 3, a constant factor.
+</details>
+
+<details><summary>8. Exact T(N), n even: <code>int t = 0; for (int i = 0; i &lt; n; i += 2) { t++; } return t;</code></summary>
+
+1 (t = 0) + 1 (init) + (n/2 + 1) (tests) + n/2 (updates) + n/2 (body) + 1 (return) = **3N/2 + 4**
+</details>
+
+<details><summary>9. <code>for (i = 1; i &lt;= n; i *= 2) for (j = 0; j &lt; n; j++)</code>, then the same with <code>j &lt; i</code>. Orders?</summary>
+
+First: log N passes × N each = **O(N log N)**. Second: 1 + 2 + 4 + ... + n &lt; 2n = **O(N)**.
+</details>
+
+<details><summary>10. T(N) = 3N + 5 log N. How many (c, N₀) pairs show O(log N)? O(N)? O(N log N)?</summary>
+
+**0**, **infinitely many**, **infinitely many**.
+</details>
+
+<details><summary>11. <code>for (int i = 0; i &lt; list.size(); i++) { if (list.get(i) == 0) { list.remove(i); i--; } }</code> on an ArrayList. Best and worst case?</summary>
+
+Best **O(N)**: no zeros. Worst **O(N²)**: all zeros. Every pass removes index 0 and shifts everything left.
 </details>
 
 ---
