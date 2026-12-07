@@ -3,6 +3,7 @@ import java.util.List;
 
 /**
  * TOPIC 3: BINARY SEARCH TREES     run:  ./test.sh BST
+ * Lesson: lessons/03-bst.md (read it first)
  *
  * A binary search tree with no duplicates (a set), like TreeSet.
  * For every node: everything in its left subtree is smaller, everything in its right subtree is larger.

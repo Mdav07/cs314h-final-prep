@@ -6,6 +6,7 @@ import java.util.Set;
 
 /**
  * TOPIC 6: RECURSIVE BACKTRACKING  run:  ./test.sh Backtracking
+ * Lesson: lessons/06-backtracking.md (read it first)
  *
  * Four of the seven code questions on your practice sets are backtracking. Every one has this shape:
  *

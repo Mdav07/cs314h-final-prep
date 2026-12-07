@@ -1,5 +1,6 @@
 /**
  * TOPIC 5 (part 2): HASH TABLES, OPEN ADDRESSING      run:  ./test.sh ProbingHashSet
+ * Lesson: lessons/05-hash-tables.md (read it first)
  *
  * A hash set where everything lives directly in the array. On a collision, step forward one slot
  * at a time (linear probing), wrapping around at the end: index = (index + 1) % table.length.

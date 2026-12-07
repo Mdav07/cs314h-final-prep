@@ -3,6 +3,7 @@ import java.util.List;
 
 /**
  * TOPIC 1: LINKED LISTS            run:  ./test.sh IntList
+ * Lesson: lessons/01-linked-lists.md (read it first)
  *
  * A singly linked list of ints that tracks its first node, its last node and its size.
  * All three fields must agree after every method. Most exam linked list bugs are a

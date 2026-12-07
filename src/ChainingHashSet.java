@@ -4,6 +4,7 @@ import java.util.List;
 
 /**
  * TOPIC 5: HASH TABLES, CHAINING   run:  ./test.sh ChainingHashSet
+ * Lesson: lessons/05-hash-tables.md (read it first)
  *
  * A hash set using closed addressing (chaining), set up like your practice exam's HashTable314:
  *   - con[i] is a List holding every element whose index is i, or null if that bucket is empty

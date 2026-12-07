@@ -4,6 +4,7 @@ import java.util.PriorityQueue;
 
 /**
  * TOPIC 8: HUFFMAN CODING          run:  ./test.sh Huffman
+ * Lesson: lessons/08-huffman.md (read it first)
  *
  * Real Huffman writes bits; here a String of '0' and '1' stands in for them so you can see what's happening.
  *

@@ -2,6 +2,7 @@ import java.util.NoSuchElementException;
 
 /**
  * TOPIC 4: HEAPS                   run:  ./test.sh MinHeap
+ * Lesson: lessons/04-heaps.md (read it first)
  *
  * A binary MIN heap stored in an array with index 0 unused, exactly like lecture.
  *   - Shape: complete binary tree, so it packs into the array with no gaps.

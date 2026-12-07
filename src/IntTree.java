@@ -5,6 +5,7 @@ import java.util.Queue;
 
 /**
  * TOPIC 2: BINARY TREES            run:  ./test.sh IntTree
+ * Lesson: lessons/02-binary-trees.md (read it first)
  *
  * A plain binary tree of ints (NOT a binary search tree unless a method says so).
  *

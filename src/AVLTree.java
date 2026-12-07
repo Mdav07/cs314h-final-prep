@@ -1,5 +1,6 @@
 /**
  * TOPIC 9: AVL TREES (self-balancing BST)      run:  ./test.sh AVLTree
+ * Lesson: lessons/09-balanced-trees.md (read it first)
  *
  * A plain BST degrades to O(N) when values arrive sorted. An AVL tree fixes that: after each add,
  * every node's balance factor = height(left) - height(right) must be -1, 0, or +1.

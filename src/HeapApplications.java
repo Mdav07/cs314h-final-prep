@@ -5,6 +5,7 @@ import java.util.PriorityQueue;
 
 /**
  * TOPIC 4 (part 2): USING HEAPS    run:  ./test.sh HeapApplications
+ * Lesson: lessons/04-heaps.md (read it first)
  *
  * Here you USE a heap instead of building one: java.util.PriorityQueue is a binary min heap.
  *   new PriorityQueue<>()                            min heap: remove() gives the smallest

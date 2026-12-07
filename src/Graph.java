@@ -8,6 +8,7 @@ import java.util.Queue;
 
 /**
  * TOPIC 7: GRAPHS                  run:  ./test.sh Graph
+ * Lesson: lessons/07-graphs.md (read it first)
  *
  * Built exactly like the Graph class on your practice exam: vertices are looked up by name, each
  * Vertex keeps a list of outgoing Edges, and each vertex has a scratch int for marking.
