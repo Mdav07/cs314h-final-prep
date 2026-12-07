@@ -24,18 +24,22 @@ balance factor = height(left subtree) − height(right subtree)     must be −1
 (The height of an empty subtree is −1.)
 
 ```mermaid
-graph TD
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph OK["Balanced: every factor is −1, 0 or +1"]
+        direction TB
         A5["5 (bf +1)"] --> A3["3 (bf +1)"]
         A5 --> A8["8 (bf 0)"]
         A3 --> A1["1 (bf 0)"]
     end
     subgraph BAD["Unbalanced: 5 has bf +2"]
+        direction TB
         B5["5 (bf +2)"] --> B3["3 (bf +1)"]
         B3 --> B1["1 (bf 0)"]
     end
     classDef bad fill:#ffadad,stroke:#c00,color:#000
     class B5 bad
+    OK ~~~ BAD
 ```
 
 ---
@@ -47,14 +51,17 @@ A rotation moves a child up and its parent down while **keeping the BST order** 
 ### Right rotation (fixes a left-heavy node)
 
 ```mermaid
-graph TD
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph BEFORE["Before: rotateRight(n)"]
+        direction TB
         N1(("n")) --> L1(("L"))
         N1 --> C1["C"]
         L1 --> A1["A"]
         L1 --> B1["B"]
     end
     subgraph AFTER["After: L is the new root"]
+        direction TB
         L2(("L")) --> A2["A"]
         L2 --> N2(("n"))
         N2 --> B2["B"]
@@ -62,6 +69,7 @@ graph TD
     end
     classDef hot fill:#ffd166,stroke:#b8860b,color:#000
     class B1,B2 hot
+    BEFORE ~~~ AFTER
 ```
 
 A, B and C are whole subtrees. Only **B** changes parent (from L to n). Inorder is A L B n C both before and after.
@@ -95,16 +103,20 @@ After an insert, walk back up toward the root updating heights. At the first nod
 The smallest examples, three inserts each:
 
 ```mermaid
-graph TD
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph LL["LL: insert 3, 2, 1"]
+        direction TB
         LL3(("3")) -->|L| LL2(("2"))
         LL2 -->|L| LL1(("1"))
     end
     subgraph LR["LR: insert 3, 1, 2"]
+        direction TB
         LR3(("3")) -->|L| LR1(("1"))
         LR1 -->|R| LR2(("2"))
     end
     subgraph FIXED["Both end up as"]
+        direction TB
         F2(("2")) --> F1(("1"))
         F2 --> F3(("3"))
     end
@@ -112,6 +124,7 @@ graph TD
     classDef good fill:#b7e4c7,stroke:#2d6a4f,color:#000
     class LL3,LR3 bad
     class F2 good
+    LL ~~~ LR ~~~ FIXED
 ```
 
 - **LL**: one right rotation at 3.
@@ -137,6 +150,7 @@ The same input that makes a plain BST a linked list:
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     N4(("4")) --> N2(("2"))
     N4 --> N6(("6"))
     N2 --> N1(("1"))
@@ -175,8 +189,10 @@ A looser kind of balance. Every node is colored red or black, and:
 4. Nulls count as black.
 
 ```mermaid
-graph TD
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph VALID["Valid"]
+        direction TB
         V10(("10")) --> V5(("5"))
         V10 --> V20(("20"))
         V5 --> V2(("2"))
@@ -185,6 +201,7 @@ graph TD
         V20 --> V30(("30"))
     end
     subgraph INVALID["Invalid: red 20 has a red child"]
+        direction TB
         I10(("10")) --> I5(("5"))
         I10 --> I20(("20"))
         I20 --> I30(("30"))
@@ -193,6 +210,7 @@ graph TD
     classDef black fill:#222222,stroke:#000,color:#fff
     class V10,V2,V7,V15,V30,I10,I5 black
     class V5,V20,I20,I30 red
+    VALID ~~~ INVALID
 ```
 
 In the valid tree, every root-to-null path passes exactly 2 black nodes (10, then one of 2, 7, 15, 30).

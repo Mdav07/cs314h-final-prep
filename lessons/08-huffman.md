@@ -58,6 +58,7 @@ The fix is a **prefix code**: **no code is the start of another code**. Then the
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     R(("13")) -->|0| N5(("5"))
     R -->|1| N8(("8"))
     N5 -->|0| N2a(("2"))

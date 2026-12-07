@@ -10,6 +10,7 @@ Read this the night before and the morning of the exam.
 
 ```mermaid
 flowchart TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     Q1{"Need sorted order, min/max,<br/>or 'everything between a and b'?"}
     Q1 -->|yes| T["Balanced BST<br/>TreeSet / TreeMap<br/>O(log N) everything"]
     Q1 -->|no| Q2{"Keep needing the smallest /<br/>most urgent, with new items arriving?"}

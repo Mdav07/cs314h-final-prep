@@ -11,6 +11,7 @@ A graph is **vertices** (things) connected by **edges** (relationships): cities 
 
 ```mermaid
 graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph U["Undirected: edges go both ways"]
         A1((A)) --- B1((B))
         A1 --- C1((C))
@@ -24,6 +25,7 @@ graph LR
         B2 -->|1| D2((D))
         C2 -->|5| D2
     end
+    U ~~~ DW
 ```
 
 The left graph is the picture from the practice exam. The right one is the Dijkstra example later in this lesson.
@@ -75,6 +77,7 @@ Graph: `A→B, A→C, B→D, C→E, D→F`
 
 ```mermaid
 graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A((A)) --> B((B))
     A --> C((C))
     B --> D((D))
@@ -141,6 +144,7 @@ Undirected graph from the exam: A–B, A–C, B–C, C–D. Every branch the bac
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A["A"] --> AB["A B"]
     A --> AC["A C"]
     AB --> ABC["A B C"]
@@ -182,6 +186,7 @@ The three practice exam graph questions (n-hop neighbors, shortest cycle, longes
 
 ```mermaid
 graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph NO["No cycle (a diamond)"]
         A1((A)) --> B1((B))
         A1 --> C1((C))
@@ -193,6 +198,7 @@ graph LR
         B2 --> C2((C))
         C2 --> A2
     end
+    NO ~~~ YES
 ```
 
 Use **three** states: 0 = not visited, 1 = **on the current path**, 2 = finished. A cycle exists only if you find an edge back to a state-1 vertex.

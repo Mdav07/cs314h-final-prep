@@ -25,6 +25,7 @@ So the smallest value is always at the root. Nothing is promised about left vs r
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A(("3")) --> B(("7"))
     A --> C(("4"))
     B --> D(("15"))
@@ -93,6 +94,7 @@ Lecture example: add **5** to `[3, 7, 4, 15, 10, 8, 21, 30, 17, 12]`.
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A(("3")) --> B(("5"))
     A --> C(("4"))
     B --> D(("15"))

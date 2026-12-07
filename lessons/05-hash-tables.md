@@ -11,6 +11,7 @@ Arrays are O(1) **if you know the index**. A hash table turns any value into an 
 
 ```mermaid
 graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     K["value: CS 439"] -->|"hashCode()"| H["1732"]
     H -->|"% capacity (8)"| I["index 4"]
     I --> T["table[4]"]

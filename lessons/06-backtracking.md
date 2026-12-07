@@ -41,6 +41,7 @@ void explore(state) {
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     R["[ ]"] -->|"skip 1"| A["[ ]"]
     R -->|"take 1"| B["[1]"]
     A -->|"skip 2"| C["[ ]"]
@@ -80,6 +81,7 @@ private static void subsets(List<Integer> items, int index, List<Integer> chosen
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     R["''"] --> A["a"]
     R --> B["b"]
     R --> C["c"]

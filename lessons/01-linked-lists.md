@@ -18,6 +18,7 @@ Your `IntList` keeps **three fields**, and all three must stay correct after eve
 
 ```mermaid
 graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     FIRST["first"] --> N1["3"]
     N1 --> N2["1"]
     N2 --> N3["4"]

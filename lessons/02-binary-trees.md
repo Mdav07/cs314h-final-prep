@@ -25,6 +25,7 @@ Every subtree is itself a tree, so **almost every tree method is recursive**.
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A(("1")) --> B(("2"))
     A --> C(("3"))
     B --> D(("4"))
@@ -48,19 +49,23 @@ graph TD
 ### Three shapes you must be able to draw
 
 ```mermaid
-graph TD
+graph LR
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     subgraph FULL["Full: every node has 0 or 2 children"]
+        direction TB
         F1(("1")) --> F2(("2"))
         F1 --> F3(("3"))
         F3 --> F4(("4"))
         F3 --> F5(("5"))
     end
     subgraph COMPLETE["Complete: levels full, last level filled from the LEFT"]
+        direction TB
         C1(("1")) --> C2(("2"))
         C1 --> C3(("3"))
         C2 --> C4(("4"))
     end
     subgraph PERFECT["Perfect: full AND complete"]
+        direction TB
         P1(("1")) --> P2(("2"))
         P1 --> P3(("3"))
         P2 --> P4(("4"))
@@ -68,6 +73,7 @@ graph TD
         P3 --> P6(("6"))
         P3 --> P7(("7"))
     end
+    FULL ~~~ COMPLETE ~~~ PERFECT
 ```
 
 - The full tree above is **not complete**: 2 has no children but 3 does, so the bottom level isn't filled from the left.
@@ -101,6 +107,7 @@ Each node waits for its children's answers, then returns `1 + max(left, right)`.
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A["1 → 1 + max(1, 0) = 2"] --> B["2 → 1 + max(0, 0) = 1"]
     A --> C["3 → 1 + max(−1, −1) = 0"]
     B --> D["4 → 1 + max(−1, −1) = 0"]
@@ -177,6 +184,7 @@ Tree `new IntTree(1, 2, 3, null, 4)`: node 2 has a right child but no left child
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A(("1")) --> B(("2"))
     A --> C(("3"))
     B -.->|"left: null"| G["gap"]
@@ -221,6 +229,7 @@ Result: `1(2(4,5),3)`, the tree at the top of the page. Preorder + inorder (or p
 
 ```mermaid
 graph TD
+    classDef default fill:#f6f8fa,stroke:#57606a,color:#1f2328
     A(("5")) --> B(("3"))
     A --> C(("8"))
     B -->|right| D(("6"))
